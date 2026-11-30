@@ -13,9 +13,10 @@ object RetroFitClient {
     private val okHttpClient = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(30,TimeUnit.SECONDS)
-        .addInterceptor(HttpLoggingInterceptor.apply{
+        .addInterceptor(HttpLoggingInterceptor().apply{
             level= HttpLoggingInterceptor.Level.BODY
         })
-        .build
+        .build()
+
 
 }
