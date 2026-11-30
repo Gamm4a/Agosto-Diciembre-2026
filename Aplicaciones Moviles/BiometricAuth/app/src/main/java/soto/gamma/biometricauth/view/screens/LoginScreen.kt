@@ -131,10 +131,14 @@ fun LoginScreen(
             Text("Iniciar sesión")
         }
 
-
+        Text(loginViewModel.authStatus)
         Button({biometricPrompt.authenticate(promptInfo)}, enabled = isBiometricAvailable) {
-
+            Text("Iniciar con Biometría")
         }
+
+
+
+
 
 
 
