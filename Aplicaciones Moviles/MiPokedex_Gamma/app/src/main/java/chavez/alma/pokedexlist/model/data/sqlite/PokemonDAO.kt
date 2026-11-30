@@ -1,6 +1,5 @@
 package chavez.alma.pokedexlist.model.data.sqlite
 
-import android.database.sqlite.SQLiteDatabase
 import chavez.alma.pokedexlist.model.data.interfaces.IPokemonDAO
 import chavez.alma.pokedexlist.model.domain.Pokemon
 import kotlinx.coroutines.Dispatchers

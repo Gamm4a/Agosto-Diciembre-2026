@@ -2,7 +2,6 @@ package chavez.alma.pokedexlist.model.data.sqlite
 
 import android.content.ContentValues
 import android.database.Cursor
-import androidx.core.R
 import chavez.alma.pokedexlist.model.domain.Pokemon
 
 object PokemonMapper {
@@ -10,13 +9,18 @@ object PokemonMapper {
         val id = cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_ID))
         val number = cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_NUMBER))
         val name = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_NAME))
-        val description = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_DESCRIPTION))
+        val description =
+            cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_DESCRIPTION))
         val type = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_TYPE))
         //nuevesito
-        val height = cursor.getFloat(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_HEIGHT))
-        val weight = cursor.getFloat(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_WEIGHT))
-        val favorite = cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_FAVORITE)) == 1
-        val ability = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_ABILITY))
+        val height =
+            cursor.getFloat(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_HEIGHT))
+        val weight =
+            cursor.getFloat(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_WEIGHT))
+        val favorite =
+            cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_FAVORITE)) == 1
+        val ability =
+            cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_ABILITY))
         val image = cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NAME_IMAGE))
 
         return Pokemon(
@@ -25,10 +29,10 @@ object PokemonMapper {
             type = type,
             description = description,
 
-            height = height ?:0F,
-            weight = weight?:0F,
-            favorite = if (favorite==null) false else true,
-            ability = ability ?:"",
+            height = height ?: 0F,
+            weight = weight ?: 0F,
+            favorite = if (favorite == null) false else true,
+            ability = ability ?: "",
             image = image,
             sqlImage = null
         )
