@@ -4,6 +4,7 @@ import kotlinx.serialization.Serializable
 
 
 @Serializable
-data class PokemonListElementDTO(val name: String, val url: String){
-
+data class AbilityDTO(
+    val ability: ListElementDTO
+) {
 }

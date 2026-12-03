@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import chavez.alma.pokedexlist.model.data.pokemonList
+import chavez.alma.pokedexlist.model.data.retrofit.RetroFitClient
 import chavez.alma.pokedexlist.model.domain.Pokemon
 
 class PokemonViewModel: ViewModel() {

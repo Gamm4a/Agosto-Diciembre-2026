@@ -13,5 +13,7 @@ data class Pokemon(
     val favorite: Boolean,
     val ability: String,
     val image: Int,
-    val sqlImage: ByteArray? = null
+    val sqlImage: ByteArray? = null,
+    val imageURl: String? =null
+
 )

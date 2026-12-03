@@ -1,7 +1,10 @@
 package chavez.alma.pokedexlist.model.data
 
 import chavez.alma.pokedexlist.R
+import chavez.alma.pokedexlist.model.data.retrofit.RetroFitClient
 import chavez.alma.pokedexlist.model.domain.Pokemon
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 val bulbasaur = Pokemon(
     "Bulbasaur",
@@ -39,6 +42,23 @@ val pokemonList = listOf(
     Pokemon("Lucario", 448, "Fighting/Steel", "By catching the aura emanating from others, it can read their thoughts and movements.", 1.2f, 54.0f, true, "Steadfast", R.drawable.lucario),
     Pokemon("Mimikyu", 778, "Ghost/Fairy", "Its actual appearance is unknown. A scholar who saw what was under its rag overwhelmed by terror and died.", 0.2f, 0.7f, false, "Disguise", R.drawable.mimikyu)
 )
+
+/*
+val api = RetroFitClient.apiService
+suspend fun getPokemons(): List<Pokemon>{
+    withContext(Dispatchers.IO){
+        try {
+            val listaRespuesta= api.getAllPokemons()
+            if (listaRespuesta.isSuccessful){
+                val lista = listaRespuesta.body()
+
+            }
+        }
+
+
+    }
+}
+*/
 
 fun getFavoritePokemons(): List<Pokemon>{
     return pokemonList.filter {

@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import chavez.alma.pokedexlist.model.domain.Pokemon
 import chavez.alma.pokedexlist.viewmodel.PokemonDetailViewModel
+import com.bumptech.glide.integration.compose.GlideImage
 
 @Composable
 fun PokemonDetailScreen(innerPadding: PaddingValues, pokemon: Pokemon, pokemonDetailViewModel: PokemonDetailViewModel) {
@@ -20,6 +21,12 @@ fun PokemonDetailScreen(innerPadding: PaddingValues, pokemon: Pokemon, pokemonDe
             painter = painterResource(pokemon.image),
             contentDescription = "${pokemon.name} image"
         )
+        GlideImage(
+            model = pokemonDetailViewModel.pokemon?.image,
+            contentDescription = "${pokemon?.name?.""}",
+        )
+
+
         Button({pokemonDetailViewModel.saveCompanion(pokemon)})
         {
             Text("Seleccionar como compañero")
